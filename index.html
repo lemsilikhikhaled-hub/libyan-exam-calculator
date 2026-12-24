@@ -23,6 +23,30 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
 @media print{.main-container{display:block}.right-column{position:static}.header-controls,.track-tabs,.btn-action,.target-estimator-box,.footer-credit{display:none}.summary{background:white;color:black;display:flex;justify-content:space-around;margin:0;padding:0}.score-circle-container{width:92px}.score-center-text{font-size:18px}.stat-box,.value{color:black}.card{box-shadow:none}tr{break-inside:avoid}td,th{padding:3px}.intro{padding:6px}.mark-input{height:25px}}</style>
 </head>
 <body>
+<style>
+#mobile-score{display:none}
+@media screen and (max-width:760px){
+ .intro{padding:10px 0;flex-wrap:nowrap;gap:4px}
+ .intro h1{font-size:clamp(15px,4.7vw,20px);line-height:1.5}
+ .intro p{display:none}.year{font-size:11px;white-space:nowrap;padding:4px 7px}
+ .main-container{gap:10px;grid-template-columns:minmax(0,1fr)}
+ .right-column{position:sticky;top:6px;z-index:5;align-self:start;pointer-events:none}
+ .right-column>*{pointer-events:auto}
+ #mobile-score{display:flex;align-items:center;gap:9px;width:100%;padding:9px 14px;background:linear-gradient(115deg,#0a3541,#09665c);color:white;border-radius:14px;box-shadow:0 4px 12px #0a354126;font-size:14px;text-align:start}
+ #mobile-score strong{margin-inline-start:auto;direction:ltr;color:#9bf6d7;font:700 18px Inter,Arial}
+ #mobile-score svg{width:20px;height:20px;flex:none}
+ #mobile-score[aria-expanded=true] .arrow{transform:rotate(180deg)}
+ #mobile-score[aria-expanded=false]+.results-card{display:none}
+ .right-column:has(#mobile-score[aria-expanded=true]){position:static}
+ .results-card{margin-top:6px}
+ .track-tabs{margin-bottom:10px}.track-tab{line-height:1.4;min-height:43px}
+ .left-column .card-title{padding:12px 14px 4px;font-size:17px}
+ #rules{font-size:12px;line-height:1.6!important;margin-bottom:10px!important}
+ .mark-input{scroll-margin-block:72px}
+ .right-column.floating #mobile-score[aria-expanded=false]{width:max-content;max-width:100%;margin-inline-start:auto;border-radius:24px;padding:9px 13px;box-shadow:0 4px 14px #082e3745}
+ .floating #mobile-score[aria-expanded=false] .score-label{display:none}
+}
+</style>
 
     <header>
         <div class="header-container">
@@ -102,7 +126,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
 
         <!-- Right Column: Sidebar & Analytics -->
         <div class="right-column sticky-sidebar fade-in">
-            <div class="card results-card"><div class="summary">
+            <button type="button" id="mobile-score" aria-controls="results-panel" aria-expanded="false" aria-label="ملخص النتيجة" onclick="toggleResults(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#98f0d2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6"/><circle cx="12" cy="14" r="1"/></svg>
+                <span class="score-label" id="mobile-label">ملخص النتيجة</span>
+                <strong id="mobile-percent">0.00%</strong>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+            </button>
+            <div class="card results-card" id="results-panel"><div class="summary">
                 <div class="card-title" style="justify-content: center; border-bottom: none; margin-bottom: 0;">
                     <i class="fa-solid fa-chart-pie"></i>
                     <span id="ui-result-title">ملخص النتيجة </span>
@@ -332,6 +362,21 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
             renderSubjectsTable();
         }
 
+        let lastMarkPosition=0;
+        function toggleResults(button){
+            const open=button.getAttribute('aria-expanded')!=='true';
+            if(open)lastMarkPosition=window.scrollY;
+            button.setAttribute('aria-expanded',String(open));
+            button.parentElement.classList.remove('floating');
+            if(open && lastMarkPosition>0)button.scrollIntoView({block:'start'});
+            if(!open)window.scrollTo(0,lastMarkPosition);
+        }
+        if(typeof window.requestAnimationFrame==='function'){
+            const panel=document.querySelector('.right-column');
+            const updateFloat=()=>panel.classList.toggle('floating',document.querySelector('.intro').getBoundingClientRect().bottom<0);
+            window.addEventListener('scroll',updateFloat,{passive:true});
+            window.addEventListener('resize',updateFloat);
+        }
         function toggleLanguage() {
             remember();
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -621,6 +666,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
             document.getElementById('res-max-score').innerText = maxScore;
             document.getElementById('res-passed-count').innerText = `${passedCount} / ${totalSubjectsCount}`;
             document.getElementById('res-percentage').innerText = percentage.toFixed(2);
+            const mobileLabel=currentLang==='ar'?'ملخص النتيجة':'Score overview';
+            document.getElementById('mobile-label').innerText=mobileLabel;
+            document.getElementById('mobile-percent').innerText=percentage.toFixed(2)+'%';
+            document.getElementById('mobile-score').setAttribute?.('aria-label',mobileLabel+' '+percentage.toFixed(2)+'%');
 
             const circle = document.getElementById('progress-circle');
             const circumference = 440;
