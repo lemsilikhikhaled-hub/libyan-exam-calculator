@@ -50,6 +50,11 @@ tr:has(.by-count) td:is(:nth-child(2),:nth-child(3)){grid-column:span 3}
 tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 .counts{width:100%;gap:4px 8px}
 }
+.counts.fixed{grid-template-columns:1fr;max-width:190px}
+.counts.fixed output{grid-column:1;direction:inherit}
+.counts.fixed input{max-width:100px;margin:3px auto}
+.counts.fixed.parts label{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.counts.fixed.parts input{width:56px;margin:0}
 </style>
 </head>
 <body>
@@ -446,7 +451,9 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             document.getElementById('brand').innerText=currentLang==='ar'?'درجاتي':'Darajati';
             const basic = currentTrack === 'grade9';
             const byCount = currentMode === 'questions';
-            document.getElementById('mode-help').innerText = !byCount ? '' : currentLang === 'ar'
+            document.getElementById('mode-help').innerText = !byCount ? '' : currentTrack==='scientific' ? (currentLang==='ar'
+                ? 'أدخل عدد الإجابات الصحيحة. تُقدّر الدرجة بتساوي وزن الأسئلة في كل قسم. أدخل درجات التعبير والقرآن الكريم والتربية الوطنية مباشرة.'
+                : 'Enter correct answers. Estimates assume equal marks within each section. Enter marks directly for the essay, Quran and Civic Education.') : currentLang === 'ar'
               ? 'أدخل عدد الإجابات الصحيحة وعدد الأسئلة لكل امتحان. تُحسب الدرجة بافتراض تساوي أوزان الأسئلة.'
               : 'Enter correct answers and total questions for each exam. All questions are weighted equally.';
             document.querySelectorAll('.track-tab').forEach(t=>t.classList.toggle('active',t.getAttribute('onclick').includes(currentTrack)));
@@ -611,6 +618,44 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             calculateResults();
         }
 
+        // Scientific track only. Counts from the supplied breakdown, independent of marks.
+        const scientificCounts = { math:56, electricity:60, mechanics:60, chemistry:60,
+            biology:60, english:60, statistics:48, islamic:48, it:48 };
+        function scientificParts({id,examMax}) {
+            if (id==='arabic') return [
+                {key:'correct-grammar',limit:48,marks:44,label:['النحو','Grammar']},
+                {key:'correct-literature',limit:48,marks:44,label:['الأدب','Literature']},
+                {key:'exam-essay',limit:24,marks:24,label:['التعبير','Essay'],direct:true}
+            ];
+            const limit=scientificCounts[id];
+            return limit ? [{key:'correct-'+id,limit,marks:examMax,label:['الصحيحة','Correct']}]
+                : [{key:'exam-'+id,limit:examMax,marks:examMax,label:['الدرجة','Marks'],direct:true}];
+        }
+        function scientificField(subject,action) {
+            const ar=currentLang==='ar', parts=scientificParts(subject);
+            const inputs=parts.map(({key,label,direct,limit})=>
+                `<label>${label[ar?0:1]} ${ar?'من':'of'} ${limit}<input class="mark-input" type="number" id="${key}" min="0" max="${limit}" inputmode="${direct?'decimal':'numeric'}" step="${direct?'any':1}" placeholder="0" oninput="${action}"></label>`
+            ).join('');
+            return `<div class="counts fixed ${parts.length>1?'parts':''}">${inputs}<output id="score-${subject.id}" aria-live="polite"></output></div>`;
+        }
+        function scientificScore(subject) {
+            const out=document.getElementById('score-'+subject.id), ar=currentLang==='ar';
+            let score=0, complete=true, error='';
+            for(const {key,limit,marks,direct} of scientificParts(subject)){
+                const input=document.getElementById(key);
+                const invalid=!input.validity.valid;
+                input.setAttribute('aria-invalid',String(invalid));
+                if(invalid) error=ar?(direct?'تحقق من الدرجة':'أدخل عددًا صحيحًا')+' من 0 إلى '+limit
+                    :(direct?'Marks':'Whole answers')+' 0–'+limit;
+                if(input.value===''||invalid) complete=false;
+                else score+=Number(input.value)*marks/limit;
+            }
+            out.dataset.ready=complete?'yes':'no';
+            out.classList.toggle('error',!!error);
+            out.textContent=error || (ar?'الدرجة ':'Marks ')+ '\u2066'+(complete?Number(score.toFixed(2)):'—')+' / '+subject.examMax+'\u2069';
+            return complete?score:0;
+        }
+
         function examField(subject, action) {
             const {id, examMax} = subject;
             const ar = currentLang === 'ar';
@@ -618,6 +663,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 return `<input type="number" class="mark-input exam-val" id="exam-${id}" min="0" max="${examMax}" step="any" placeholder="0" oninput="${action}">
                     <span class="badge-max">${ar?'من':'of'} ${examMax}</span>`;
             }
+            if(currentTrack==='scientific') return scientificField(subject,action);
             return `<div class="counts">
                 <label>${ar?'الصحيحة':'Correct'}<input type="number" inputmode="numeric" class="mark-input" id="correct-${id}" min="0" step="1" placeholder="0" oninput="${action}"></label>
                 <label>${ar?'كل الأسئلة':'Questions'}<input type="number" inputmode="numeric" class="mark-input" id="count-${id}" min="1" step="1" placeholder="—" oninput="${action}"></label>
@@ -627,6 +673,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 
         function examScore({id, examMax}) {
             if (currentMode === 'marks') return Number(document.getElementById('exam-'+id).value);
+            if(currentTrack==='scientific') return scientificScore({id,examMax});
             const correct = document.getElementById('correct-'+id);
             const count = document.getElementById('count-'+id);
             const out = document.getElementById('score-'+id);
@@ -648,7 +695,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 
         function clampMarks() {
             if (tracksData[currentTrack]) {
-                document.querySelectorAll('#subjects-tbody input.mark-input[max]').forEach(el=>{
+                document.querySelectorAll('#subjects-tbody input.mark-input[max]:not(.fixed input)').forEach(el=>{
                     if (el.value !== '' && !el.readOnly && (Number(el.value)<0 || Number(el.value)>Number(el.max)))
                         el.value=Math.max(0, Math.min(Number(el.value), Number(el.max)));
                 });
@@ -754,8 +801,11 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             let complete=0;
             for(const sub of track.subjects){
                 const exams = sub.subSubjects || [sub];
-                const keys = currentMode === 'marks' ? ['t1-','t2-','exam-'] : ['t1-','t2-','correct-','count-'];
-                const fields=exams.flatMap(s=>keys.map(k=>document.getElementById(k+s.id)));
+                const fields=exams.flatMap(s=>{
+                    const ids=currentMode==='marks'?['exam-'+s.id]:currentTrack==='scientific'?
+                        scientificParts(s).map(p=>p.key):['correct-'+s.id,'count-'+s.id];
+                    return ['t1-'+s.id,'t2-'+s.id,...ids].map(id=>document.getElementById(id));
+                });
                 const validExams = currentMode === 'marks' || exams.every(s=>document.getElementById('score-'+s.id).dataset.ready === 'yes');
                 if(validExams && fields.every(el=>el.value!=='')){complete++;continue}
                 const status=document.getElementById('status-'+sub.id);
