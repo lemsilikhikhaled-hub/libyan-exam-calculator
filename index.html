@@ -456,8 +456,8 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 : 'Use correct answers from the 2026 papers. Enter marks for Quran, Writing, English, Computing and Civic Education. Arabic is estimated at 0.75 marks per correct answer across both papers, up to 84 marks.') : currentTrack==='scientific' ? (currentLang==='ar'
                 ? 'أعداد الأسئلة تقديرية. إذا اختلفت ورقتك، اختر الدرجات المباشرة. أدخل درجة التعبير والقرآن الكريم والتربية الوطنية مباشرة.'
                 : 'Question counts are provisional. If your paper differs, use direct marks. Enter marks for the essay, Quran and Civic Education.') : currentLang === 'ar'
-              ? 'أدخل عدد الإجابات الصحيحة وعدد الأسئلة لكل امتحان. تُحسب الدرجة بافتراض تساوي أوزان الأسئلة.'
-              : 'Enter correct answers and total questions for each exam. All questions are weighted equally.';
+              ? 'للإنجليزية، أدخل عدد الإجابات الصحيحة من 56 حسب امتحان الدور الأول 2026. لبقية المواد، أدخل درجة الامتحان مباشرة.'
+              : 'For English, enter correct answers out of 56 using the 2026 first-round paper. Enter final marks directly for the other subjects.';
             document.querySelectorAll('.track-tab').forEach(t=>t.classList.toggle('active',t.getAttribute('onclick').includes(currentTrack)));
             document.getElementById('rules').innerText = currentLang === 'ar'
               ? (basic ? 'التاسع • 2026–2027 | ١١ مادة • ١٢٠٠ درجة\n٣٦٠ درجة لأعمال السنة و٨٤٠ للامتحانات النهائية. للنجاح يجب بلوغ الحد الأدنى في الامتحان وفي مجموع المادة معًا.' : currentTrack === 'scientific' ? 'العلمي • 2026–2027 | ١١ مادة • ١٤٠٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. تُحسب الكهرباء والميكانيكا معًا. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.' : 'الأدبي • 2026–2027 | ١٢ مادة • ١٣٦٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.')
@@ -628,6 +628,9 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             biology:60, english:60, statistics:48, islamic:48, it:48 };
         // 2026 papers archived at https://qrayti.net.ly/exams and cross-checked with https://dba.sch.ly/result_calculator/
         const grade9Counts = {islamic:56, math:56, science:56, history:56, geography:56};
+        // 2026 first-round literary English paper, final question 56: https://t.me/english_secondary_libya/2492
+        const literaryCounts = {english:56};
+        const countsByTrack = {scientific:scientificCounts,grade9:grade9Counts,literary:literaryCounts};
         function fixedParts({id,examMax}) {
             if (currentTrack==='grade9' && id==='arabic') {
                 // Scale 2026 answers proportionally to the 2026–27 marks table.
@@ -636,12 +639,12 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                     {key:'correct-reading',limit:66,marks:examMax*66/112,label:['القراءة والنصوص','Reading & texts']}
                 ];
             }
-            if (id==='arabic') return [
+            if (currentTrack==='scientific' && id==='arabic') return [
                 {key:'correct-grammar',limit:48,marks:44,label:['النحو','Grammar']},
                 {key:'correct-literature',limit:48,marks:44,label:['الأدب','Literature']},
                 {key:'exam-essay',limit:24,marks:24,label:['التعبير','Essay'],direct:true}
             ];
-            const limit=(currentTrack==='grade9'?grade9Counts:scientificCounts)[id];
+            const limit=countsByTrack[currentTrack][id];
             return limit ? [{key:'correct-'+id,limit,marks:examMax,label:['الصحيحة','Correct']}]
                 : [{key:'exam-'+id,limit:examMax,marks:examMax,label:['الدرجة','Marks'],direct:true}];
         }
@@ -671,7 +674,9 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         }
 
         function directFinal(id) {
-            return currentMode==='marks' || (currentTrack==='scientific' && ['quran','civics'].includes(id));
+            if (currentMode==='marks') return true;
+            if (currentTrack==='literary') return !literaryCounts[id];
+            return currentTrack==='scientific' && ['quran','civics'].includes(id);
         }
 
         function examField(subject, action) {
@@ -681,34 +686,12 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 return `<input type="number" class="mark-input exam-val" id="exam-${id}" min="0" max="${examMax}" step="any" placeholder="0" oninput="${action}">
                     <span class="badge-max">${currentMode==='questions'?(ar?'درجة من':'Marks out of'):(ar?'من':'of')} ${examMax}</span>`;
             }
-            if(currentTrack!=='literary') return fixedField(subject,action);
-            return `<div class="counts">
-                <label>${ar?'الصحيحة':'Correct'}<input type="number" inputmode="numeric" class="mark-input" id="correct-${id}" min="0" step="1" placeholder="0" oninput="${action}"></label>
-                <label>${ar?'كل الأسئلة':'Questions'}<input type="number" inputmode="numeric" class="mark-input" id="count-${id}" min="1" step="1" placeholder="—" oninput="${action}"></label>
-                <output id="score-${id}" aria-live="polite"></output>
-            </div>`;
+            return fixedField(subject,action);
         }
 
         function examScore({id, examMax}) {
             if (directFinal(id)) return Number(document.getElementById('exam-'+id).value);
-            if(currentTrack!=='literary') return fixedScore({id,examMax});
-            const correct = document.getElementById('correct-'+id);
-            const count = document.getElementById('count-'+id);
-            const out = document.getElementById('score-'+id);
-            const n = Number(count.value), c = Number(correct.value);
-            const ar = currentLang === 'ar';
-            let error = '';
-            if (count.validity.badInput || correct.validity.badInput ||
-                !Number.isSafeInteger(n) || !Number.isSafeInteger(c) || c<0 || (count.value && n<1))
-                error = ar ? 'تحقق من الأعداد' : 'Check counts';
-            else if (count.value && c>n)
-                error = ar ? 'الصحيحة تتجاوز العدد' : 'Too many correct';
-            const ready = !error && count.value && correct.value;
-            const score = ready ? examMax*c/n : 0;
-            out.classList.toggle('error', Boolean(error));
-            out.textContent = error || (ready ? Number(score.toFixed(2)) : '—') + ' / ' + examMax;
-            out.dataset.ready = ready ? 'yes' : 'no';
-            return score;
+            return fixedScore({id,examMax});
         }
 
         function clampMarks() {
@@ -820,8 +803,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             for(const sub of track.subjects){
                 const exams = sub.subSubjects || [sub];
                 const fields=exams.flatMap(s=>{
-                    const ids=directFinal(s.id)?['exam-'+s.id]:currentTrack!=='literary'?
-                        fixedParts(s).map(p=>p.key):['correct-'+s.id,'count-'+s.id];
+                    const ids=directFinal(s.id)?['exam-'+s.id]:fixedParts(s).map(p=>p.key);
                     return ['t1-'+s.id,'t2-'+s.id,...ids].map(id=>document.getElementById(id));
                 });
                 const validExams = exams.every(s=>directFinal(s.id) || document.getElementById('score-'+s.id).dataset.ready === 'yes');
