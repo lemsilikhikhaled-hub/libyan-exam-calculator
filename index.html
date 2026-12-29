@@ -454,8 +454,8 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             document.getElementById('mode-help').innerText = !byCount ? '' : basic ? (currentLang==='ar'
                 ? 'أدخل الإجابات الصحيحة حسب امتحانات 2026، والدرجة مباشرة للقرآن الكريم والكتابة والإنجليزية والحاسوب والتربية الوطنية. تقدير العربية = مجموع الإجابات الصحيحة في الورقتين × 0.75 من أصل 84 درجة.'
                 : 'Use correct answers from the 2026 papers. Enter marks for Quran, Writing, English, Computing and Civic Education. Arabic is estimated at 0.75 marks per correct answer across both papers, up to 84 marks.') : currentTrack==='scientific' ? (currentLang==='ar'
-                ? 'أدخل عدد الإجابات الصحيحة. تُقدّر الدرجة بتساوي وزن الأسئلة في كل قسم. أدخل درجات التعبير والقرآن الكريم والتربية الوطنية مباشرة.'
-                : 'Enter correct answers. Estimates assume equal marks within each section. Enter marks directly for the essay, Quran and Civic Education.') : currentLang === 'ar'
+                ? 'أعداد الأسئلة تقديرية. إذا اختلفت ورقتك، اختر الدرجات المباشرة. أدخل درجة التعبير والقرآن الكريم والتربية الوطنية مباشرة.'
+                : 'Question counts are provisional. If your paper differs, use direct marks. Enter marks for the essay, Quran and Civic Education.') : currentLang === 'ar'
               ? 'أدخل عدد الإجابات الصحيحة وعدد الأسئلة لكل امتحان. تُحسب الدرجة بافتراض تساوي أوزان الأسئلة.'
               : 'Enter correct answers and total questions for each exam. All questions are weighted equally.';
             document.querySelectorAll('.track-tab').forEach(t=>t.classList.toggle('active',t.getAttribute('onclick').includes(currentTrack)));
@@ -670,12 +670,16 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             return complete?score:0;
         }
 
+        function directFinal(id) {
+            return currentMode==='marks' || (currentTrack==='scientific' && ['quran','civics'].includes(id));
+        }
+
         function examField(subject, action) {
             const {id, examMax} = subject;
             const ar = currentLang === 'ar';
-            if (currentMode === 'marks') {
+            if (directFinal(id)) {
                 return `<input type="number" class="mark-input exam-val" id="exam-${id}" min="0" max="${examMax}" step="any" placeholder="0" oninput="${action}">
-                    <span class="badge-max">${ar?'من':'of'} ${examMax}</span>`;
+                    <span class="badge-max">${currentMode==='questions'?(ar?'درجة من':'Marks out of'):(ar?'من':'of')} ${examMax}</span>`;
             }
             if(currentTrack!=='literary') return fixedField(subject,action);
             return `<div class="counts">
@@ -686,7 +690,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         }
 
         function examScore({id, examMax}) {
-            if (currentMode === 'marks') return Number(document.getElementById('exam-'+id).value);
+            if (directFinal(id)) return Number(document.getElementById('exam-'+id).value);
             if(currentTrack!=='literary') return fixedScore({id,examMax});
             const correct = document.getElementById('correct-'+id);
             const count = document.getElementById('count-'+id);
@@ -816,11 +820,11 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             for(const sub of track.subjects){
                 const exams = sub.subSubjects || [sub];
                 const fields=exams.flatMap(s=>{
-                    const ids=currentMode==='marks'?['exam-'+s.id]:currentTrack!=='literary'?
+                    const ids=directFinal(s.id)?['exam-'+s.id]:currentTrack!=='literary'?
                         fixedParts(s).map(p=>p.key):['correct-'+s.id,'count-'+s.id];
                     return ['t1-'+s.id,'t2-'+s.id,...ids].map(id=>document.getElementById(id));
                 });
-                const validExams = currentMode === 'marks' || exams.every(s=>document.getElementById('score-'+s.id).dataset.ready === 'yes');
+                const validExams = exams.every(s=>directFinal(s.id) || document.getElementById('score-'+s.id).dataset.ready === 'yes');
                 if(validExams && fields.every(el=>el.value!=='')){complete++;continue}
                 const status=document.getElementById('status-'+sub.id);
                 status.className='badge-status';
