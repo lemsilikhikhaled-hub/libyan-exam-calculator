@@ -272,17 +272,17 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 name: "شهادة إتمام مرحلة التعليم الأساسي",
                 totalMax: 1200,
                 subjects: [
-                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},
-                    {"id":"writing","name":"الكتابة","nameEn":"Writing","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
-                    {"id":"computing","name":"الحاسوب","nameEn":"Computer Science","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"math","name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
-                    {"id":"science","name":"العلوم","nameEn":"Science","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
-                    {"id":"history","name":"التاريخ","nameEn":"History","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"geography","name":"الجغرافيا","nameEn":"Geography","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28}
+                    {"id":"quran","examMin":22,"name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"islamic","examMin":22,"name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"arabic","examMin":33,"name":"اللغة العربية","nameEn":"Arabic","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},
+                    {"id":"writing","examMin":22,"name":"الكتابة (التعبير والإملاء والخط)","nameEn":"Writing (composition, spelling and handwriting)","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"english","examMin":44,"name":"اللغة الإنجليزية","nameEn":"English","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
+                    {"id":"computing","examMin":22,"name":"الحاسوب","nameEn":"Computer Science","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"math","examMin":56,"name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
+                    {"id":"science","examMin":56,"name":"العلوم","nameEn":"Science","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
+                    {"id":"history","examMin":22,"name":"التاريخ","nameEn":"History","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"geography","examMin":22,"name":"الجغرافيا","nameEn":"Geography","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"civics","examMin":11,"name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28}
                 ]
             }
         };
@@ -458,8 +458,8 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
               : 'Enter correct answers and total questions for each exam. All questions are weighted equally.';
             document.querySelectorAll('.track-tab').forEach(t=>t.classList.toggle('active',t.getAttribute('onclick').includes(currentTrack)));
             document.getElementById('rules').innerText = currentLang === 'ar'
-              ? (basic ? 'التاسع • 2026–2027 | ١١ مادة • ١٢٠٠ درجة\nأدخل درجات الفترتين والامتحان النهائي. للنجاح في كل مادة يجب الحصول على ٤٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة على الأقل.' : currentTrack === 'scientific' ? 'العلمي • 2026–2027 | ١١ مادة • ١٤٠٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. تُحسب الكهرباء والميكانيكا معًا. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.' : 'الأدبي • 2026–2027 | ١٢ مادة • ١٣٦٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.')
-              : (basic ? 'Grade 9 • 2026–2027 | 11 subjects • 1,200 marks\nEnter both term marks and the final exam mark. Each subject requires at least 40% on the final exam and 50% overall.' : currentTrack === 'scientific' ? 'Scientific • 2026–2027 | 11 subjects • 1,400 marks\nEach subject requires 50% on the final and 50% overall. Physics combines electricity and mechanics. Exam eligibility requires 75% attendance.' : 'Literary • 2026–2027 | 12 subjects • 1,360 marks\nEach subject requires 50% on the final and 50% overall. Exam eligibility requires 75% attendance.');
+              ? (basic ? 'التاسع • 2026–2027 | ١١ مادة • ١٢٠٠ درجة\n٣٦٠ درجة لأعمال السنة و٨٤٠ للامتحانات النهائية. للنجاح يجب بلوغ الحد الأدنى في الامتحان وفي مجموع المادة معًا.' : currentTrack === 'scientific' ? 'العلمي • 2026–2027 | ١١ مادة • ١٤٠٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. تُحسب الكهرباء والميكانيكا معًا. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.' : 'الأدبي • 2026–2027 | ١٢ مادة • ١٣٦٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.')
+              : (basic ? 'Grade 9 • 2026–2027 | 11 subjects • 1,200 marks\n360 coursework marks and 840 final exam marks. Meet both minimums shown for each subject.' : currentTrack === 'scientific' ? 'Scientific • 2026–2027 | 11 subjects • 1,400 marks\nEach subject requires 50% on the final and 50% overall. Physics combines electricity and mechanics. Exam eligibility requires 75% attendance.' : 'Literary • 2026–2027 | 12 subjects • 1,360 marks\nEach subject requires 50% on the final and 50% overall. Exam eligibility requires 75% attendance.');
             const tbody = document.getElementById('subjects-tbody');
             tbody.innerHTML = '';
             const track = tracksData[currentTrack];
@@ -520,9 +520,12 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 } else {
                     const tr = document.createElement('tr');
                     const examInputHtml = examField(sub, 'calculateResults()');
+                    const minimums = !basic ? '' : '<small class="limit">'+(currentLang==='ar'
+                        ? 'للنجاح · النهائي '+sub.examMin+' · المجموع '+sub.passMin
+                        : 'Pass · Exam '+sub.examMin+' · Total '+sub.passMin)+'</small>';
 
                     tr.innerHTML = `
-                        <td style="font-weight: 600;">${subName}<span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span></td>
+                        <td style="font-weight: 600;">${subName}<span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span>${minimums}</td>
                         <td>
                             <input type="number" class="mark-input t1-val" id="t1-${sub.id}" min="0" max="${halfCw}" step="any" placeholder="0" oninput="calculateResults()">
                         </td>
@@ -728,7 +731,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 
                     const examVal = examScore(sub);
 
-                    if (currentTrack === 'grade9') examPassed = examVal * 5 >= sub.examMax * 2;
+                    if (currentTrack === 'grade9') examPassed = examVal >= sub.examMin;
                     else examPassed = examVal >= sub.examMax / 2;
                     subTotal = subCw + examVal;
                     const totalSpan = document.getElementById(`total-${sub.id}`);
