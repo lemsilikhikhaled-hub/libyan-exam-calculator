@@ -55,6 +55,10 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 .counts.fixed input{max-width:100px;margin:3px auto}
 .counts.fixed.parts label{display:flex;justify-content:space-between;align-items:center;gap:5px}
 .counts.fixed.parts input{flex:none;width:56px;margin:0}
+.arabic-entry{display:block;margin:6px auto 0;color:#91f6d1;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:5px 3px}
+.counts.parts label{text-align:start;line-height:1.45}
+.counts.parts input[aria-invalid="true"]{border-color:#ffadad}
+.counts.parts .part-title{color:white;font-weight:700}
 </style>
 </head>
 <body>
@@ -521,7 +525,13 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                     }
                 } else {
                     const tr = document.createElement('tr');
-                    const examInputHtml = examField(sub, 'calculateResults()');
+                    let examInputHtml = examField(sub, 'calculateResults()');
+                    if(sub.id==='arabic'){
+                        const label=arabicTotals[currentTrack]?
+                            (currentLang==='ar'?'إدخال الفروع':'Enter sections'):
+                            (currentLang==='ar'?'إدخال المجموع فقط':'Enter total only');
+                        examInputHtml+='<button type="button" class="arabic-entry" id="arabic-entry" onclick="toggleArabicEntry()">'+label+'</button>';
+                    }
                     const examMinimum = basic ? sub.examMin : sub.examMax/2;
                     const minimums = currentTrack==='scientific' ? '' : '<small class="limit">'+(currentLang==='ar'
                         ? 'للنجاح · النهائي '+examMinimum+' · المجموع '+sub.passMin
@@ -632,7 +642,31 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         // 2026 first-round literary English paper, final question 56: https://t.me/english_secondary_libya/2492
         const literaryCounts = {english:56};
         const countsByTrack = {scientific:scientificCounts,grade9:grade9Counts,literary:literaryCounts};
+        const arabicTotals = {};
+        function toggleArabicEntry(){
+            remember();
+            arabicTotals[currentTrack]=!arabicTotals[currentTrack];
+            renderSubjectsTable();
+            document.getElementById('arabic-entry').focus({preventScroll:true});
+        }
+        function arabicMarks(){
+            const grade9=currentTrack==='grade9', sci=currentTrack==='scientific';
+            const sections=grade9 ? [
+                ['grammar','النحو والصرف','Grammar'],
+                ['reading','القراءة والنصوص','Reading & texts']
+            ] : sci ? [
+                ['grammar','النحو والصرف والإملاء','Grammar & spelling',44],
+                ['literature','الأدب والبلاغة','Literature & rhetoric',44],
+                ['essay','التعبير','Composition',24]
+            ] : [
+                ['grammar','النحو والصرف','Grammar'],
+                ['literature','الأدب والبلاغة','Literature & rhetoric'],
+                ['essay','التعبير','Composition']
+            ];
+            return sections.map(([name,ar,en,limit])=>({key:'exam-'+name,label:[ar,en],limit,direct:true}));
+        }
         function fixedParts({id,examMax}) {
+            if(id==='arabic' && (currentMode==='marks'||currentTrack==='literary')) return arabicMarks();
             if (currentTrack==='grade9' && id==='arabic') {
                 // Scale 2026 answers proportionally to the 2026–27 marks table.
                 return [
@@ -652,9 +686,9 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         function fixedField(subject,action) {
             const ar=currentLang==='ar', parts=fixedParts(subject);
             const inputs=parts.map(({key,label,direct,limit})=>
-                `<label>${label[ar?0:1]} ${ar?'من':'of'} ${limit}<input class="mark-input" type="number" id="${key}" min="0" max="${limit}" inputmode="${direct?'decimal':'numeric'}" step="${direct?'any':1}" placeholder="0" oninput="${action}"></label>`
+                `<label>${label[ar?0:1]}${limit?' '+(ar?'من ':'of ')+limit:''}<input class="mark-input" type="number" id="${key}" min="0" max="${limit??subject.examMax}" inputmode="${direct?'decimal':'numeric'}" step="${direct?'any':1}" placeholder="0" oninput="${action}"></label>`
             ).join('');
-            return `<div class="counts fixed ${parts.length>1?'parts':''}">${inputs}<output id="score-${subject.id}" aria-live="polite"></output></div>`;
+            return `<div class="counts fixed ${parts.length>1?'parts':''}">${parts.length>1&&parts.every(p=>p.direct)?'<span class="part-title">'+(ar?'درجات الفروع':'Section marks')+'</span>':''}${inputs}<output id="score-${subject.id}" aria-live="polite"></output></div>`;
         }
         function fixedScore(subject) {
             const out=document.getElementById('score-'+subject.id), ar=currentLang==='ar';
@@ -663,10 +697,14 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 const input=document.getElementById(key);
                 const invalid=!input.validity.valid;
                 input.setAttribute('aria-invalid',String(invalid));
-                if(invalid) error=ar?(direct?'تحقق من الدرجة':'أدخل عددًا صحيحًا')+' من 0 إلى '+limit
-                    :(direct?'Marks':'Whole answers')+' 0–'+limit;
+                if(invalid) error=ar?(direct?'تحقق من الدرجة':'أدخل عددًا صحيحًا')+' من 0 إلى '+(limit??subject.examMax)
+                    :(direct?'Marks':'Whole answers')+' 0–'+(limit??subject.examMax);
                 if(input.value===''||invalid) complete=false;
-                else score+=Number(input.value)*marks/limit;
+                else score+=direct?Number(input.value):Number(input.value)*marks/limit;
+            }
+            if(score>subject.examMax+1e-8){
+                complete=false;
+                error=(ar?'المجموع يتجاوز ':'Total exceeds ')+subject.examMax;
             }
             out.dataset.ready=complete?'yes':'no';
             out.classList.toggle('error',!!error);
@@ -675,6 +713,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         }
 
         function directFinal(id) {
+            if (id==='arabic') return !!arabicTotals[currentTrack];
             if (currentMode==='marks') return true;
             if (currentTrack==='literary') return !literaryCounts[id];
             return currentTrack==='scientific' && ['quran','civics'].includes(id);
@@ -842,6 +881,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         function resetAllInputs() {
             if(!confirm(currentLang==='ar'?'مسح درجات هذا القسم؟':'Clear marks for this track?'))return;
             delete drafts[currentTrack];
+            delete arabicTotals[currentTrack];
             renderSubjectsTable();
         }
         function showToast(msg) {
