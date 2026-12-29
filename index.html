@@ -55,7 +55,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 .counts.fixed input{max-width:100px;margin:3px auto}
 .counts.fixed.parts label{display:flex;justify-content:space-between;align-items:center;gap:5px}
 .counts.fixed.parts input{flex:none;width:56px;margin:0}
-.arabic-entry{display:block;margin:6px auto 0;color:#91f6d1;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:5px 3px}
+.section-entry{display:block;margin:6px auto 0;color:#91f6d1;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:5px 3px}
 .counts.parts label{text-align:start;line-height:1.45}
 .counts.parts input[aria-invalid="true"]{border-color:#ffadad}
 .counts.parts .part-title{color:white;font-weight:700}
@@ -248,7 +248,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                     {"id":"it","name":"تقنية المعلومات","nameEn":"Information Technology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
                     {"id":"math","name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
                     {"id":"statistics","name":"الإحصاء","nameEn":"Statistics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
-                    {"id":"physics_parent","name":"الفيزياء","nameEn":"Physics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"hasSub":true,"subSubjects":[{"id":"electricity","name":"الكهرباء","nameEn":"Electricity","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},{"id":"mechanics","name":"الميكانيكا","nameEn":"Mechanics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56}]},
+                    {"id":"physics","name":"الفيزياء","nameEn":"Physics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
                     {"id":"chemistry","name":"الكيمياء","nameEn":"Chemistry","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
                     {"id":"biology","name":"الأحياء","nameEn":"Biology","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
                     {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28}
@@ -294,7 +294,6 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         let currentTrack = 'grade9';
         let currentMode = 'marks';
         let currentLang = 'ar';
-        let expandedParents = { 'arabic_parent': true, 'physics_parent': true, 'arabic_lit_parent': true, 'g9_arabic_parent': true };
 
         const i18n = {
             ar: {
@@ -394,12 +393,6 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             renderSubjectsTable();
         }
 
-        function toggleParentRow(parentId) {
-            if (parentId === 'physics_parent') return;
-            expandedParents[parentId] = !expandedParents[parentId];
-            renderSubjectsTable();
-        }
-
         let lastMarkPosition=0;
         function toggleResults(button){
             const open=button.getAttribute('aria-expanded')!=='true';
@@ -474,86 +467,35 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 const subName = currentLang === 'ar' ? sub.name : (sub.nameEn || sub.name);
                 const halfCw = sub.cwMax / 2;
 
-                if (sub.hasSub) {
-                    const isExpanded = !!expandedParents[sub.id];
-                    const tr = document.createElement('tr');
-                    tr.className = 'parent-row';
-                    tr.innerHTML = `
-                        <td onclick="toggleParentRow('${sub.id}')">
-                            <i style="display:${sub.id === 'physics_parent' ? 'none' : 'inline-block'}" class="fa-solid fa-chevron-left toggle-icon ${isExpanded ? 'expanded' : ''}"></i>
-                            ${subName}
-                            <span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span>
-                        </td>
-                        <td><input type="number" class="mark-input parent-t1" id="t1-${sub.id}" disabled placeholder="--"></td>
-                        <td><input type="number" class="mark-input parent-t2" id="t2-${sub.id}" disabled placeholder="--"></td>
-                        <td><input type="number" class="mark-input parent-cw" id="cw-${sub.id}" disabled placeholder="--"></td>
-                        <td><input type="number" class="mark-input parent-exam" id="exam-${sub.id}" disabled placeholder="--"></td>
-                        <td style="font-weight:800; color: var(--primary);"><span id="total-${sub.id}">0</span> / ${sub.maxTotal}</td>
-                        <td><span id="status-${sub.id}" class="badge-status">--</span></td>
-                    `;
-                    tbody.appendChild(tr);
-
-                    if (isExpanded) {
-                        sub.subSubjects.forEach(subSub => {
-                            const subSubName = currentLang === 'ar' ? subSub.name : (subSub.nameEn || subSub.name);
-                            const halfSubCw = subSub.cwMax / 2;
-                            const subTr = document.createElement('tr');
-                            subTr.className = 'sub-row fade-in';
-
-                            const examInputHtml = examField(subSub, "onSubInputChanged('physics_parent')");
-
-                            const t1Disabled = subSub.cwMax === 0 ? 'disabled' : '';
-                            const t2Disabled = subSub.cwMax === 0 ? 'disabled' : '';
-
-                            subTr.innerHTML = `
-                                <td><i class="fa-solid fa-arrow-turn-down-left" style="margin-left:8px; color:#cbd5e1;"></i> ${subSubName}</td>
-                                <td>
-                                    <input type="number" class="mark-input t1-val" id="t1-${subSub.id}" min="0" max="${halfSubCw}" step="any" placeholder="0" ${t1Disabled} oninput="onSubInputChanged('${sub.id}')">
-                                </td>
-                                <td>
-                                    <input type="number" class="mark-input t2-val" id="t2-${subSub.id}" min="0" max="${halfSubCw}" step="any" placeholder="0" ${t2Disabled} oninput="onSubInputChanged('${sub.id}')">
-                                </td>
-                                <td>
-                                    <input type="number" class="mark-input cw-val" id="cw-${subSub.id}" disabled placeholder="0">
-                                </td>
-                                <td>${examInputHtml}</td>
-                                <td style="font-weight:600;"><span id="total-${subSub.id}">0</span> / ${subSub.maxTotal}</td>
-                                <td style="text-align: center; color: #cbd5e1; font-weight: bold;">—</td>
-                            `;
-                            tbody.appendChild(subTr);
-                        });
-                    }
-                } else {
-                    const tr = document.createElement('tr');
-                    let examInputHtml = examField(sub, 'calculateResults()');
-                    if(sub.id==='arabic'){
-                        const label=arabicTotals[currentTrack]?
-                            (currentLang==='ar'?'إدخال الفروع':'Enter sections'):
-                            (currentLang==='ar'?'إدخال المجموع فقط':'Enter total only');
-                        examInputHtml+='<button type="button" class="arabic-entry" id="arabic-entry" onclick="toggleArabicEntry()">'+label+'</button>';
-                    }
-                    const examMinimum = basic ? sub.examMin : sub.examMax/2;
-                    const minimums = currentTrack==='scientific' ? '' : '<small class="limit">'+(currentLang==='ar'
-                        ? 'للنجاح · النهائي '+examMinimum+' · المجموع '+sub.passMin
-                        : 'Pass · Exam '+examMinimum+' · Total '+sub.passMin)+'</small>';
-
-                    tr.innerHTML = `
-                        <td style="font-weight: 600;">${subName}<span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span>${minimums}</td>
-                        <td>
-                            <input type="number" class="mark-input t1-val" id="t1-${sub.id}" min="0" max="${halfCw}" step="any" placeholder="0" oninput="calculateResults()">
-                        </td>
-                        <td>
-                            <input type="number" class="mark-input t2-val" id="t2-${sub.id}" min="0" max="${halfCw}" step="any" placeholder="0" oninput="calculateResults()">
-                        </td>
-                        <td>
-                            <input type="number" class="mark-input cw-val" id="cw-${sub.id}" disabled placeholder="0">
-                        </td>
-                        <td>${examInputHtml}</td>
-                        <td style="font-weight:800; color: var(--primary);"><span id="total-${sub.id}">0</span> / ${sub.maxTotal}</td>
-                        <td><span id="status-${sub.id}" class="badge-status">--</span></td>
-                    `;
-                    tbody.appendChild(tr);
+                const tr = document.createElement('tr');
+                let examInputHtml = examField(sub, 'calculateResults()');
+                if(hasSections(sub.id)){
+                    const label=totalOnly[currentTrack]?.[sub.id]?
+                        (currentLang==='ar'?'إدخال الفروع':'Enter sections'):
+                        (currentLang==='ar'?'إدخال المجموع فقط':'Enter total only');
+                    examInputHtml+=`<button type="button" class="section-entry" id="${sub.id}-entry" onclick="toggleSectionEntry('${sub.id}')">${label}</button>`;
                 }
+                const examMinimum = basic ? sub.examMin : sub.examMax/2;
+                const minimums = currentTrack==='scientific' ? '' : '<small class="limit">'+(currentLang==='ar'
+                    ? 'للنجاح · النهائي '+examMinimum+' · المجموع '+sub.passMin
+                    : 'Pass · Exam '+examMinimum+' · Total '+sub.passMin)+'</small>';
+
+                tr.innerHTML = `
+                    <td style="font-weight: 600;">${subName}<span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span>${minimums}</td>
+                    <td>
+                        <input type="number" class="mark-input t1-val" id="t1-${sub.id}" min="0" max="${halfCw}" step="any" placeholder="0" oninput="calculateResults()">
+                    </td>
+                    <td>
+                        <input type="number" class="mark-input t2-val" id="t2-${sub.id}" min="0" max="${halfCw}" step="any" placeholder="0" oninput="calculateResults()">
+                    </td>
+                    <td>
+                        <input type="number" class="mark-input cw-val" id="cw-${sub.id}" disabled placeholder="0">
+                    </td>
+                    <td>${examInputHtml}</td>
+                    <td style="font-weight:800; color: var(--primary);"><span id="total-${sub.id}">0</span> / ${sub.maxTotal}</td>
+                    <td><span id="status-${sub.id}" class="badge-status">--</span></td>
+                `;
+                tbody.appendChild(tr);
             });
 
             const heads=Array.from(document.querySelectorAll('thead th'));
@@ -574,63 +516,6 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 const el = document.getElementById(id);
                 if (el && !el.disabled) el.value=v;
             }
-            if(currentTrack==='scientific') onSubInputChanged('physics_parent');
-            else calculateResults();
-        }
-
-        function onSubInputChanged(parentId) {
-            if (currentTrack === 'scientific') clampMarks();
-            const parentSub = tracksData[currentTrack].subjects.find(s => s.id === parentId);
-            if (!parentSub || !parentSub.hasSub) return;
-
-            let parentT1 = 0, parentT2 = 0, parentCw = 0, parentExam = 0, parentTotal = 0;
-
-            parentSub.subSubjects.forEach(subSub => {
-                const t1Input = document.getElementById(`t1-${subSub.id}`);
-                const t2Input = document.getElementById(`t2-${subSub.id}`);
-                const cwInput = document.getElementById(`cw-${subSub.id}`);
-                
-                let t1Val = t1Input ? parseFloat(t1Input.value) || 0 : 0;
-                let t2Val = t2Input ? parseFloat(t2Input.value) || 0 : 0;
-                let subCw = t1Val + t2Val;
-                if (cwInput) cwInput.value = subCw.toFixed(2);
-
-                const examVal = examScore(subSub);
-
-                let subTotal = subCw + examVal;
-                const totalSpan = document.getElementById(`total-${subSub.id}`);
-                if (totalSpan) totalSpan.innerText = subTotal.toFixed(2);
-
-                parentT1 += t1Val;
-                parentT2 += t2Val;
-                parentCw += subCw;
-                parentExam += examVal;
-                parentTotal += subTotal;
-            });
-
-            const pt1 = document.getElementById(`t1-${parentId}`);
-            const pt2 = document.getElementById(`t2-${parentId}`);
-            const pcw = document.getElementById(`cw-${parentId}`);
-            const pexam = document.getElementById(`exam-${parentId}`);
-            const ptot = document.getElementById(`total-${parentId}`);
-            const pstat = document.getElementById(`status-${parentId}`);
-
-            if (pt1) pt1.value = parentT1.toFixed(2);
-            if (pt2) pt2.value = parentT2.toFixed(2);
-            if (pcw) pcw.value = parentCw.toFixed(2);
-            if (pexam) {
-                pexam.value = parentExam.toFixed(2);
-                pexam.rawExam = parentExam;
-            }
-            if (ptot) ptot.rawTotal = parentTotal;
-            if (ptot) ptot.innerText = parentTotal.toFixed(2);
-
-            if (pstat) {
-                const passed = parentTotal >= parentSub.passMin && (currentTrack !== 'scientific' || parentExam >= parentSub.examMax / 2);
-                pstat.innerText = passed ? i18n[currentLang].passedBadge : i18n[currentLang].failedBadge;
-                pstat.className = `badge-status ${passed ? 'status-passed' : 'status-failed'}`;
-            }
-
             calculateResults();
         }
 
@@ -642,12 +527,14 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         // 2026 first-round literary English paper, final question 56: https://t.me/english_secondary_libya/2492
         const literaryCounts = {english:56};
         const countsByTrack = {scientific:scientificCounts,grade9:grade9Counts,literary:literaryCounts};
-        const arabicTotals = {};
-        function toggleArabicEntry(){
+        const totalOnly = {};
+        function hasSections(id){return id==='arabic'||id==='physics'}
+        function toggleSectionEntry(id){
             remember();
-            arabicTotals[currentTrack]=!arabicTotals[currentTrack];
+            const track=totalOnly[currentTrack]??={};
+            track[id]=!track[id];
             renderSubjectsTable();
-            document.getElementById('arabic-entry').focus({preventScroll:true});
+            document.getElementById(id+'-entry').focus({preventScroll:true});
         }
         function arabicMarks(){
             const grade9=currentTrack==='grade9', sci=currentTrack==='scientific';
@@ -666,6 +553,16 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             return sections.map(([name,ar,en,limit])=>({key:'exam-'+name,label:[ar,en],limit,direct:true}));
         }
         function fixedParts({id,examMax}) {
+            if(id==='physics'){
+                const direct=currentMode==='marks';
+                return [
+                    ['electricity',84,['الكهرباء','Electricity']],
+                    ['mechanics',56,['الميكانيكا','Mechanics']]
+                ].map(([part,marks,label])=>({
+                    key:(direct?'exam-':'correct-')+part, label, marks, direct,
+                    limit:direct?marks:scientificCounts[part]
+                }));
+            }
             if(id==='arabic' && (currentMode==='marks'||currentTrack==='literary')) return arabicMarks();
             if (currentTrack==='grade9' && id==='arabic') {
                 // Scale 2026 answers proportionally to the 2026–27 marks table.
@@ -677,7 +574,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             if (currentTrack==='scientific' && id==='arabic') return [
                 {key:'correct-grammar',limit:48,marks:44,label:['النحو','Grammar']},
                 {key:'correct-literature',limit:48,marks:44,label:['الأدب','Literature']},
-                {key:'exam-essay',limit:24,marks:24,label:['التعبير','Essay'],direct:true}
+                {key:'exam-essay',limit:24,marks:24,label:['درجة التعبير','Essay marks'],direct:true}
             ];
             const limit=countsByTrack[currentTrack][id];
             return limit ? [{key:'correct-'+id,limit,marks:examMax,label:['الصحيحة','Correct']}]
@@ -688,7 +585,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             const inputs=parts.map(({key,label,direct,limit})=>
                 `<label>${label[ar?0:1]}${limit?' '+(ar?'من ':'of ')+limit:''}<input class="mark-input" type="number" id="${key}" min="0" max="${limit??subject.examMax}" inputmode="${direct?'decimal':'numeric'}" step="${direct?'any':1}" placeholder="0" oninput="${action}"></label>`
             ).join('');
-            return `<div class="counts fixed ${parts.length>1?'parts':''}">${parts.length>1&&parts.every(p=>p.direct)?'<span class="part-title">'+(ar?'درجات الفروع':'Section marks')+'</span>':''}${inputs}<output id="score-${subject.id}" aria-live="polite"></output></div>`;
+            return `<div class="counts fixed ${parts.length>1?'parts':''}">${parts.length>1?'<span class="part-title">'+(parts.every(p=>p.direct)?(ar?'درجات الفروع':'Section marks'):(ar?'الإجابات الصحيحة':'Correct answers'))+'</span>':''}${inputs}<output id="score-${subject.id}" aria-live="polite"></output></div>`;
         }
         function fixedScore(subject) {
             const out=document.getElementById('score-'+subject.id), ar=currentLang==='ar';
@@ -713,7 +610,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         }
 
         function directFinal(id) {
-            if (id==='arabic') return !!arabicTotals[currentTrack];
+            if (hasSections(id)) return !!totalOnly[currentTrack]?.[id];
             if (currentMode==='marks') return true;
             if (currentTrack==='literary') return !literaryCounts[id];
             return currentTrack==='scientific' && ['quran','civics'].includes(id);
@@ -753,34 +650,28 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
             track.subjects.forEach(sub => {
                 let subTotal = 0;
                 let examPassed = true;
-                if (sub.hasSub) {
-                    const totalSpan = document.getElementById(`total-${sub.id}`);
-                    subTotal = totalSpan?.rawTotal ?? 0;
-                    if (currentTrack === 'scientific') examPassed = document.getElementById('exam-'+sub.id).rawExam >= sub.examMax / 2;
-                } else {
-                    const t1Input = document.getElementById(`t1-${sub.id}`);
-                    const t2Input = document.getElementById(`t2-${sub.id}`);
-                    const cwInput = document.getElementById(`cw-${sub.id}`);
+                const t1Input = document.getElementById(`t1-${sub.id}`);
+                const t2Input = document.getElementById(`t2-${sub.id}`);
+                const cwInput = document.getElementById(`cw-${sub.id}`);
 
-                    let t1Val = t1Input ? parseFloat(t1Input.value) || 0 : 0;
-                    let t2Val = t2Input ? parseFloat(t2Input.value) || 0 : 0;
-                    let subCw = t1Val + t2Val;
-                    if (cwInput) cwInput.value = subCw.toFixed(2);
+                let t1Val = t1Input ? parseFloat(t1Input.value) || 0 : 0;
+                let t2Val = t2Input ? parseFloat(t2Input.value) || 0 : 0;
+                let subCw = t1Val + t2Val;
+                if (cwInput) cwInput.value = subCw.toFixed(2);
 
-                    const examVal = examScore(sub);
+                const examVal = examScore(sub);
 
-                    if (currentTrack === 'grade9') examPassed = examVal >= sub.examMin;
-                    else examPassed = examVal >= sub.examMax / 2;
-                    subTotal = subCw + examVal;
-                    const totalSpan = document.getElementById(`total-${sub.id}`);
-                    if (totalSpan) totalSpan.innerText = subTotal.toFixed(2);
+                if (currentTrack === 'grade9') examPassed = examVal >= sub.examMin;
+                else examPassed = examVal >= sub.examMax / 2;
+                subTotal = subCw + examVal;
+                const totalSpan = document.getElementById(`total-${sub.id}`);
+                if (totalSpan) totalSpan.innerText = subTotal.toFixed(2);
 
-                    const statusSpan = document.getElementById(`status-${sub.id}`);
-                    if (statusSpan) {
-                        const passed = examPassed && subTotal >= sub.passMin;
-                        statusSpan.innerText = passed ? i18n[currentLang].passedBadge : i18n[currentLang].failedBadge;
-                        statusSpan.className = `badge-status ${passed ? 'status-passed' : 'status-failed'}`;
-                    }
+                const statusSpan = document.getElementById(`status-${sub.id}`);
+                if (statusSpan) {
+                    const passed = examPassed && subTotal >= sub.passMin;
+                    statusSpan.innerText = passed ? i18n[currentLang].passedBadge : i18n[currentLang].failedBadge;
+                    statusSpan.className = `badge-status ${passed ? 'status-passed' : 'status-failed'}`;
                 }
 
                 grandTotal += subTotal;
@@ -841,12 +732,9 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
 
             let complete=0;
             for(const sub of track.subjects){
-                const exams = sub.subSubjects || [sub];
-                const fields=exams.flatMap(s=>{
-                    const ids=directFinal(s.id)?['exam-'+s.id]:fixedParts(s).map(p=>p.key);
-                    return ['t1-'+s.id,'t2-'+s.id,...ids].map(id=>document.getElementById(id));
-                });
-                const validExams = exams.every(s=>directFinal(s.id) || document.getElementById('score-'+s.id).dataset.ready === 'yes');
+                const ids=directFinal(sub.id)?['exam-'+sub.id]:fixedParts(sub).map(p=>p.key);
+                const fields=['t1-'+sub.id,'t2-'+sub.id,...ids].map(id=>document.getElementById(id));
+                const validExams=directFinal(sub.id)||document.getElementById('score-'+sub.id).dataset.ready==='yes';
                 if(validExams && fields.every(el=>el.value!=='')){complete++;continue}
                 const status=document.getElementById('status-'+sub.id);
                 status.className='badge-status';
@@ -881,7 +769,7 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
         function resetAllInputs() {
             if(!confirm(currentLang==='ar'?'مسح درجات هذا القسم؟':'Clear marks for this track?'))return;
             delete drafts[currentTrack];
-            delete arabicTotals[currentTrack];
+            delete totalOnly[currentTrack];
             renderSubjectsTable();
         }
         function showToast(msg) {
