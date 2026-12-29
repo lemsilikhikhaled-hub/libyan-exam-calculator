@@ -3,24 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة درجات الشهادات الوطنية الليبية | Libyan Exam Calculator</title>
+    <meta name="theme-color" content="#09090b">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%2386f5ce%22%2F%3E%3Cpath%20d%3D%22M7%2028V17m9%2011v-6m9%206v-9%22%20stroke%3D%22%23111616%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m14%2011%206%205%2011-9%22%20stroke%3D%22%23111616%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
+    <title>درجاتي | حاسبة درجات الشهادات الوطنية الليبية | Libyan Exam Calculator</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <style>*{box-sizing:border-box} :root{--primary:#105c57;--ink:#112f38;--line:#dbe6e5;--muted:#506976;--green:#08786d}
-body{margin:0;background:#f3f7f7;color:var(--ink);font:15px/1.6 Cairo,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}html[lang=en] body{font-family:Inter,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:none;font-weight:700;background:white;transition:.16s}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #27b8aa;outline-offset:2px}i{display:none!important}
-header{background:white;border-bottom:1px solid var(--line)}.header-container,.main-container,.intro{width:min(1240px,94%);margin:auto}.header-container,.logo-area,.header-controls,.intro,.brand,.btn-header,.target-input-row,.stat-box,.card-title{display:flex;align-items:center;gap:12px}.header-container,.intro,.stat-box{justify-content:space-between}.header-container{height:76px}.brand{font-size:26px;font-weight:800;color:#07574f}.header-controls{gap:8px}.btn-header,.btn-outline{border:1px solid var(--line);border-radius:11px;padding:8px 16px;font-size:14px}.btn-header svg{width:18px;height:18px}.intro{padding:30px 0 24px;flex-wrap:wrap}h1,p{margin:0}h1{font-size:clamp(22px,2.2vw,32px);font-weight:800}.logo-text p{color:var(--muted);font-size:14px}.year{font:600 14px Inter,Arial;color:var(--primary);background:#dcf2ec;padding:8px 14px;border-radius:30px;direction:ltr}
-.main-container{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}.left-column{min-width:0}.track-tabs{display:flex;padding:5px;gap:4px;background:#e2ebeb;border-radius:15px;margin-bottom:16px}.track-tab{flex:1;background:transparent;border-radius:11px;padding:11px 4px;color:var(--muted)}.track-tab.active{background:#08695f;color:white;box-shadow:0 3px 7px #02343325}
-.card{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 22px #1b4d5807;overflow:hidden}.card-title{font-size:19px;font-weight:800;padding:20px 22px 12px}.left-column .card-title:before{content:"";width:5px;height:21px;border-radius:5px;background:#10aa91}#rules{margin:0 22px 18px!important;background:none!important;border:0!important;padding:0!important;white-space:pre-line;font-size:13px;color:var(--muted)}#rules:first-line{font-weight:700;color:var(--primary)}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center;padding:11px 4px;border-block-start:1px solid #e5eded}th{font-size:13px;color:#465e68;background:#f3f8f8}td:first-child,th:first-child{text-align:start;padding-inline-start:18px}td:last-child,th:last-child{padding-inline-end:14px}td:nth-child(6),.value,.score-center-text{direction:ltr}td:first-child .badge-max{display:none}tbody tr:hover,.parent-row{background:#f2faf8}.sub-row{background:#f9fbfc}.sub-row td:first-child{color:#426774;padding-inline-start:28px}
-.mark-input{appearance:textfield;direction:ltr;border:1px solid #ccdcdc;border-radius:9px;background:#fbfdfd;color:var(--ink);text-align:center;width:66px;height:39px;padding:2px;font:600 15px Inter,Arial}.mark-input::-webkit-inner-spin-button,.mark-input::-webkit-outer-spin-button{appearance:none}.mark-input:disabled{background:transparent;border:none;color:#47646b;opacity:1}.mark-input::placeholder{color:#84989c;font-weight:400}.badge-max,.limit{display:block;font-size:11px;color:var(--muted);margin-top:2px}.badge-status{display:inline-block;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:30px;background:#edf2f4;color:#52676d}.status-passed{background:#daf7ec;color:#056047}.status-failed{background:#ffebe6;color:#a03325}
-.right-column{position:sticky;top:12px}.results-card{padding:0 18px 18px}.summary{background:radial-gradient(ellipse at 0 0,#146960,transparent 68%),#0a333c;color:white;margin:0 -18px 18px;padding:0 20px 16px;text-align:center}.summary .card-title{padding:18px 0 10px}.score-circle-container{width:158px;margin:0 auto;position:relative}.score-circle-svg{display:block;transform:rotate(-90deg);width:100%}circle{fill:none;stroke-width:9}.score-circle-bg{stroke:#ffffff24}.score-circle-progress{stroke:#63ebc0!important;stroke-dasharray:440;stroke-linecap:round;transition:stroke-dashoffset .3s}.score-center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 30px Inter,Arial;letter-spacing:-1px}.percentage-symbol{color:#87e8cc;font-size:18px;margin-left:3px}.grade-badge{display:inline-block;background:#ffffff14;border-radius:20px;font-size:13px;padding:4px 14px;margin:8px auto 12px}.stat-box{border-top:1px solid #ffffff25;padding:10px 0 4px;font-size:14px;color:#c1dcda}.value{font:bold 15px Inter,Arial;color:white}.target-estimator-box{background:#ecf8f4;border-radius:14px;padding:15px;margin-bottom:15px}#ui-target-title{color:#08695f!important;font-size:17px!important}.target-input-row{margin:10px 0;gap:6px}#target-percent-input{margin-inline-start:auto;background:white}.target-result-text{font-size:13px}.btn-action{display:block;width:100%;padding:10px;border-radius:11px;margin-top:8px}.btn-share{background:var(--green);color:white}.footer-credit{text-align:center;padding:28px;color:var(--muted)}#toast-notification{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px;border-radius:12px}
+    <style>*{box-sizing:border-box} :root{--primary:#f7f7fa;--ink:#fafafa;--line:#303034;--muted:#b9b9c1;--green:#21735d}
+body{margin:0;background:#09090b;color:var(--ink);font:15px/1.6 Cairo,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}html[lang=en] body{font-family:Inter,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:none;font-weight:700;background:#121214;transition:.16s}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #27b8aa;outline-offset:2px}i{display:none!important}
+header{background:#121214;border-bottom:1px solid var(--line)}.header-container,.main-container,.intro{width:min(1240px,94%);margin:auto}.header-container,.logo-area,.header-controls,.intro,.brand,.btn-header,.target-input-row,.stat-box,.card-title{display:flex;align-items:center;gap:12px}.header-container,.intro,.stat-box{justify-content:space-between}.header-container{height:76px}.brand{font-size:26px;font-weight:800;color:#fff}.header-controls{gap:8px}.btn-header,.btn-outline{border:1px solid var(--line);border-radius:11px;padding:8px 16px;font-size:14px}.btn-header svg{width:18px;height:18px}.intro{padding:30px 0 24px;flex-wrap:wrap}h1,p{margin:0}h1{font-size:clamp(22px,2.2vw,32px);font-weight:800}.logo-text p{color:var(--muted);font-size:14px}.year{font:600 14px Inter,Arial;color:var(--primary);background:#212125;padding:8px 14px;border-radius:30px;direction:ltr}
+.main-container{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}.left-column{min-width:0}.track-tabs{display:flex;padding:5px;gap:4px;background:#19191c;border-radius:15px;margin-bottom:16px}.track-tab{flex:1;background:transparent;border-radius:11px;padding:11px 4px;color:var(--muted)}.track-tab.active{background:#29292e;color:white;box-shadow:0 3px 7px #02343325}
+.card{background:#121214;border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 22px #1b4d5807;overflow:hidden}.card-title{font-size:19px;font-weight:800;padding:20px 22px 12px}.left-column .card-title:before{content:"";width:5px;height:21px;border-radius:5px;background:#86f5ce}#rules{margin:0 22px 18px!important;background:none!important;border:0!important;padding:0!important;white-space:pre-line;font-size:13px;color:var(--muted)}#rules:first-line{font-weight:700;color:var(--primary)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center;padding:11px 4px;border-block-start:1px solid #2a2a2e}th{font-size:13px;color:#d4d4d8;background:#1d1d21}td:first-child,th:first-child{text-align:start;padding-inline-start:18px}td:last-child,th:last-child{padding-inline-end:14px}td:nth-child(6),.value,.score-center-text{direction:ltr}td:first-child .badge-max{display:none}tbody tr:hover,.parent-row{background:#1d1d20}.sub-row{background:#151519}.sub-row td:first-child{color:#ddd;padding-inline-start:28px}
+.mark-input{appearance:textfield;direction:ltr;border:1px solid #414147;border-radius:9px;background:#202024;color:var(--ink);text-align:center;width:66px;height:39px;padding:2px;font:600 15px Inter,Arial}.mark-input::-webkit-inner-spin-button,.mark-input::-webkit-outer-spin-button{appearance:none}.mark-input:disabled{background:transparent;border:none;color:#d4d4d8;opacity:1}.mark-input::placeholder{color:#aaaab2;font-weight:400}.badge-max,.limit{display:block;font-size:11px;color:var(--muted);margin-top:2px}.badge-status{display:inline-block;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:30px;background:#25252a;color:#ddd}.status-passed{background:#13372e;color:#90f8d3}.status-failed{background:#422025;color:#ffb7b7}
+.right-column{position:sticky;top:12px}.results-card{padding:0 18px 18px}.summary{background:radial-gradient(ellipse at 0 0,#263832,transparent 68%),#151517;color:white;margin:0 -18px 18px;padding:0 20px 16px;text-align:center}.summary .card-title{padding:18px 0 10px}.score-circle-container{width:158px;margin:0 auto;position:relative}.score-circle-svg{display:block;transform:rotate(-90deg);width:100%}circle{fill:none;stroke-width:9}.score-circle-bg{stroke:#ffffff24}.score-circle-progress{stroke:#63ebc0!important;stroke-dasharray:440;stroke-linecap:round;transition:stroke-dashoffset .3s}.score-center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 30px Inter,Arial;letter-spacing:-1px}.percentage-symbol{color:#87e8cc;font-size:18px;margin-left:3px}.grade-badge{display:inline-block;background:#ffffff14;border-radius:20px;font-size:13px;padding:4px 14px;margin:8px auto 12px}.stat-box{border-top:1px solid #ffffff25;padding:10px 0 4px;font-size:14px;color:#c1dcda}.value{font:bold 15px Inter,Arial;color:white}.target-estimator-box{background:#202023;border-radius:14px;padding:15px;margin-bottom:15px}#ui-target-title{color:white!important;font-size:17px!important}.target-input-row{margin:10px 0;gap:6px}#target-percent-input{margin-inline-start:auto;background:#121214}.target-result-text{font-size:13px}.btn-action{display:block;width:100%;padding:10px;border-radius:11px;margin-top:8px}.btn-share{background:var(--green);color:white}.footer-credit{text-align:center;padding:28px;color:var(--muted)}#toast-notification{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:12px;border-radius:12px}
 @media(max-width:1090px){.main-container{grid-template-columns:1fr}.right-column{position:static;grid-row:1}.results-card{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}.summary{margin:0;grid-row:span 3;border-radius:14px}.target-estimator-box,.btn-action{margin:0}.score-circle-container{width:120px}.score-center-text{font-size:23px}}
 @media(max-width:760px){.intro{padding:16px 0;gap:6px}.year{font-size:12px;padding:4px 9px}.header-container{height:62px}.brand{font-size:21px;gap:6px}.btn-header{padding:7px 10px;font-size:12px;gap:5px}.btn-header svg{width:16px}.results-card{padding:0 10px 10px;gap:8px}.summary{grid-column:span 2;grid-row:auto;margin:0 -10px;display:grid;grid-template-columns:104px 1fr;align-items:center;border-radius:0;padding:12px;column-gap:10px}.summary .card-title{display:none}.score-circle-container{grid-row:1/3;width:104px}.score-center-text{font-size:20px}.grade-badge{margin:0 auto}.stat-box{font-size:12px;padding:4px 0}.value{font-size:13px}.target-estimator-box{grid-column:span 2;padding:10px}.target-input-row{margin:3px 0}#ui-target-title{display:none}.btn-action,.track-tab{font-size:13px}.main-container{gap:14px}.card-title{padding:14px}.track-tabs{margin-bottom:12px}#rules{margin:0 14px 14px!important}table,tbody{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border-top:1px solid var(--line)}td,td:first-child,td:last-child{display:block;border:none;padding:0!important}td:first-child{grid-column:1/3;font-size:16px}td:last-child{grid-row:1;grid-column:3;text-align:end}td:nth-child(4){display:none}td:nth-child(6){grid-column:1/4;text-align:center;font-size:13px}td[data-label]:before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;margin-bottom:3px}td .mark-input{width:100%;font-size:16px;height:42px}.footer-credit{font-size:12px}}
-@media print{.main-container{display:block}.right-column{position:static}.header-controls,.track-tabs,.btn-action,.target-estimator-box,.footer-credit{display:none}.summary{background:white;color:black;display:flex;justify-content:space-around;margin:0;padding:0}.score-circle-container{width:92px}.score-center-text{font-size:18px}.stat-box,.value{color:black}.card{box-shadow:none}tr{break-inside:avoid}td,th{padding:3px}.intro{padding:6px}.mark-input{height:25px}}</style>
+html{color-scheme:dark}
+.track-tabs{border:1px solid var(--line)}
+.track-tab.active,.btn-share{background:#f6f6f7;color:#101013}
+.mark-input:focus{outline:2px solid #86f5ce;outline-offset:1px}
+.mode-selector{display:flex;align-items:center;gap:6px;padding:0 22px 16px}
+#ui-mode-label{margin-inline-end:auto}
+.mode-selector label{position:relative;cursor:pointer;flex-shrink:0}
+.mode-selector input{position:absolute;opacity:0}
+.mode-selector span:not(#ui-mode-label){display:block;border:1px solid #39393d;border-radius:10px;padding:7px 14px;color:#ddd;font-weight:700;font-size:14px}
+.mode-selector input:checked+span{background:#19342e;color:#afffe2!important;border-color:#539d85!important}
+.mode-selector input:focus-visible+span{outline:2px solid white}
+#mode-help:not(:empty){margin:-4px 22px 15px;color:var(--muted);font-size:13px}
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;width:150px;margin:auto;font-size:12px;color:#ddd}
+.counts input{display:block;width:100%;margin-top:3px}
+.counts output{grid-column:span 2;color:#91f6d1;direction:ltr;font-weight:700}
+.counts output.error{color:#ffadad;direction:inherit}
+@media(max-width:760px){
+.mode-selector{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;text-align:center}
+#ui-mode-label{grid-column:span 2}
+.mode-selector span:not(#ui-mode-label){font-size:13px;padding:9px 2px}
+#mode-help:not(:empty){margin-inline:14px}
+tr:has(.by-count){grid-template-columns:repeat(6,minmax(0,1fr))}
+tr:has(.by-count) td:first-child{grid-column:span 4}
+tr:has(.by-count) td:last-child{grid-column:5/7}
+tr:has(.by-count) td:is(:nth-child(2),:nth-child(3)){grid-column:span 3}
+tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
+.counts{width:100%;gap:4px 8px}
+}
+</style>
 </head>
 <body>
 <style>
@@ -32,7 +62,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
  .main-container{gap:10px;grid-template-columns:minmax(0,1fr)}
  .right-column{position:sticky;top:6px;z-index:5;align-self:start;pointer-events:none}
  .right-column>*{pointer-events:auto}
- #mobile-score{display:flex;align-items:center;gap:9px;width:100%;padding:9px 14px;background:linear-gradient(115deg,#0a3541,#09665c);color:white;border-radius:14px;box-shadow:0 4px 12px #0a354126;font-size:14px;text-align:start}
+ #mobile-score{display:flex;align-items:center;gap:9px;width:100%;padding:9px 14px;background:#202024;color:white;border-radius:14px;box-shadow:0 4px 12px #0a354126;font-size:14px;text-align:start}
  #mobile-score strong{margin-inline-start:auto;direction:ltr;color:#9bf6d7;font:700 18px Inter,Arial}
  #mobile-score svg{width:20px;height:20px;flex:none}
  #mobile-score[aria-expanded=true] .arrow{transform:rotate(180deg)}
@@ -52,11 +82,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
         <div class="header-container">
             <div class="logo-area">
                 <i class="fa-solid fa-graduation-cap logo-icon"></i>
-                <div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#08695f"/><path d="M7 12Q14 11 20 15Q26 11 33 12V28Q26 27 20 31Q14 27 7 28Z" fill="white"/><path d="M20 15V31" stroke="#07766c" stroke-width="2"/><path d="m23 19 3 3 8-11" stroke="#28d3a5" stroke-width="3" fill="none"/></svg><span id="brand">درجاتي</span></div>
+                <div class="brand"><svg width="38" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#86f5ce"/><path d="M7 28V17m9 11v-6m9 6v-9" stroke="#111616" stroke-width="4" stroke-linecap="round"/><path d="m14 11 6 5 11-9" stroke="#111616" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span id="brand">درجاتي</span></div>
             </div>
             <div class="header-controls">
                 <button class="btn-header" onclick="toggleLanguage()"><i class="fa-solid fa-language"></i> <span id="ui-lang-btn">English</span></button>
-                <button class="btn-header" onclick="window.print()"><i class="fa-solid fa-print"></i> <span id="ui-print-btn">طباعة</span></button>
             </div>
         </div>
     </header><div class="intro"><div class="logo-text">
@@ -91,18 +120,18 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 <!-- Mode Switcher -->
                 <aside id="rules" style="padding:1rem 1.25rem;margin:1rem 0;border-inline-start:4px solid var(--primary);background:rgba(20,160,150,.09);border-radius:12px;line-height:1.85"></aside>
         <div class="mode-selector">
-                    <span style="font-weight:800; font-size:0.95rem; color: var(--primary);" id="ui-mode-label">طريقة الحساب:</span>
+                    <span style="font-weight:800; font-size:0.95rem; color: var(--primary);" id="ui-mode-label">الامتحان النهائي</span>
                     <label>
                         <input type="radio" name="calcMode" value="marks" checked onchange="changeInputMode('marks')">
                         <span id="ui-mode-marks">درجات مباشرة </span>
                     </label>
                     <label>
                         <input type="radio" name="calcMode" value="questions" onchange="changeInputMode('questions')">
-                        <span id="ui-mode-questions">عدد الأسئلة الصحيحة ✔</span>
+                        <span id="ui-mode-questions">الإجابات الصحيحة</span>
                     </label>
                 </div>
 
-                <!-- Subjects Input Table -->
+                <p id="mode-help"></p>
                 <div class="table-responsive">
                     <table class="subjects-table">
                         <thead>
@@ -167,7 +196,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
 
                 </div>
                 <div class="target-estimator-box">
-                    <div style="font-size:0.9rem; font-weight:800; color:#166534;" id="ui-target-title">
+                    <div style="font-size:0.9rem; font-weight:800; color:#86f5ce;" id="ui-target-title">
                         <i class="fa-solid fa-bullseye"></i> هدفي 
                     </div>
                     <div class="target-input-row">
@@ -203,52 +232,52 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 name: "الشهادة الثانوية • القسم العلمي",
                 totalMax: 1400,
                 subjects: [
-                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112,"qCount":0},
-                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112,"qCount":0},
-                    {"id":"it","name":"تقنية المعلومات","nameEn":"Information Technology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"math","name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"qCount":0},
-                    {"id":"statistics","name":"الإحصاء","nameEn":"Statistics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"physics_parent","name":"الفيزياء","nameEn":"Physics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"qCount":0,"hasSub":true,"subSubjects":[{"id":"electricity","name":"الكهرباء","nameEn":"Electricity","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84,"qCount":0},{"id":"mechanics","name":"الميكانيكا","nameEn":"Mechanics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0}]},
-                    {"id":"chemistry","name":"الكيمياء","nameEn":"Chemistry","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112,"qCount":0},
-                    {"id":"biology","name":"الأحياء","nameEn":"Biology","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112,"qCount":0},
-                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28,"qCount":0}
+                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
+                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
+                    {"id":"it","name":"تقنية المعلومات","nameEn":"Information Technology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"math","name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
+                    {"id":"statistics","name":"الإحصاء","nameEn":"Statistics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"physics_parent","name":"الفيزياء","nameEn":"Physics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"hasSub":true,"subSubjects":[{"id":"electricity","name":"الكهرباء","nameEn":"Electricity","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},{"id":"mechanics","name":"الميكانيكا","nameEn":"Mechanics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56}]},
+                    {"id":"chemistry","name":"الكيمياء","nameEn":"Chemistry","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
+                    {"id":"biology","name":"الأحياء","nameEn":"Biology","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
+                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28}
                 ]
             },
             literary: {
                 name: "الشهادة الثانوية • القسم الأدبي",
                 totalMax: 1360,
                 subjects: [
-                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":280,"passMin":140,"cwMax":84,"examMax":196,"qCount":0},
-                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"qCount":0},
-                    {"id":"it","name":"تقنية المعلومات","nameEn":"Information Technology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"statistics","name":"الإحصاء","nameEn":"Statistics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"history","name":"التاريخ","nameEn":"History","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84,"qCount":0},
-                    {"id":"geography","name":"الجغرافيا","nameEn":"Geography","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84,"qCount":0},
-                    {"id":"philosophy","name":"الفلسفة","nameEn":"Philosophy","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84,"qCount":0},
-                    {"id":"sociology","name":"علم الاجتماع","nameEn":"Sociology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"psychology","name":"علم النفس","nameEn":"Psychology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28,"qCount":0}
+                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":280,"passMin":140,"cwMax":84,"examMax":196},
+                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
+                    {"id":"it","name":"تقنية المعلومات","nameEn":"Information Technology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"statistics","name":"الإحصاء","nameEn":"Statistics","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"history","name":"التاريخ","nameEn":"History","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},
+                    {"id":"geography","name":"الجغرافيا","nameEn":"Geography","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},
+                    {"id":"philosophy","name":"الفلسفة","nameEn":"Philosophy","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},
+                    {"id":"sociology","name":"علم الاجتماع","nameEn":"Sociology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"psychology","name":"علم النفس","nameEn":"Psychology","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28}
                 ]
             },
             grade9: {
                 name: "شهادة إتمام مرحلة التعليم الأساسي",
                 totalMax: 1200,
                 subjects: [
-                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84,"qCount":0},
-                    {"id":"writing","name":"الكتابة","nameEn":"Writing","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112,"qCount":0},
-                    {"id":"computing","name":"الحاسوب","nameEn":"Computer Science","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"math","name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"qCount":0},
-                    {"id":"science","name":"العلوم","nameEn":"Science","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140,"qCount":0},
-                    {"id":"history","name":"التاريخ","nameEn":"History","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"geography","name":"الجغرافيا","nameEn":"Geography","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56,"qCount":0},
-                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28,"qCount":0}
+                    {"id":"quran","name":"القرآن الكريم","nameEn":"Quran","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"islamic","name":"التربية الإسلامية","nameEn":"Islamic Education","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"arabic","name":"اللغة العربية","nameEn":"Arabic","maxTotal":120,"passMin":60,"cwMax":36,"examMax":84},
+                    {"id":"writing","name":"الكتابة","nameEn":"Writing","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"english","name":"اللغة الإنجليزية","nameEn":"English","maxTotal":160,"passMin":80,"cwMax":48,"examMax":112},
+                    {"id":"computing","name":"الحاسوب","nameEn":"Computer Science","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"math","name":"الرياضيات","nameEn":"Mathematics","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
+                    {"id":"science","name":"العلوم","nameEn":"Science","maxTotal":200,"passMin":100,"cwMax":60,"examMax":140},
+                    {"id":"history","name":"التاريخ","nameEn":"History","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"geography","name":"الجغرافيا","nameEn":"Geography","maxTotal":80,"passMin":40,"cwMax":24,"examMax":56},
+                    {"id":"civics","name":"التربية الوطنية","nameEn":"Civic Education","maxTotal":40,"passMin":20,"cwMax":12,"examMax":28}
                 ]
             }
         };
@@ -266,9 +295,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 lit: "القسم الأدبي",
                 g9: "شهادة التاسع",
                 cardTitle: "درجات المواد ",
-                modeLabel: "طريقة الحساب:",
+                modeLabel: "الامتحان النهائي",
                 modeMarks: "درجات مباشرة ",
-                modeQuestions: "عدد الأسئلة الصحيحة ✔",
+                modeQuestions: "الإجابات الصحيحة",
                 thSubject: "المادة",
                 thT1: "الفترة 1",
                 thT2: "الفترة 2",
@@ -283,7 +312,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 targetLbl: "النسبة المطلوبة:",
                 btnShare: "مشاركة النتيجة",
                 btnReset: "إعادة ضبط الدرجات",
-                printBtn: "طباعة",
                 excellent: "ممتاز ",
                 veryGood: "جيد جداً ",
                 good: "جيد ",
@@ -299,9 +327,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 lit: "Literary Track",
                 g9: "9th Grade",
                 cardTitle: "Subject marks ",
-                modeLabel: "Calculation Mode:",
+                modeLabel: "Final exam",
                 modeMarks: "Direct Marks ",
-                modeQuestions: "Correct Questions ✔",
+                modeQuestions: "Correct answers",
                 thSubject: "Subject",
                 thT1: "Term 1",
                 thT2: "Term 2",
@@ -316,7 +344,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 targetLbl: "Target Percent:",
                 btnShare: "Share Result",
                 btnReset: "Reset All",
-                printBtn: "Print",
                 excellent: "Excellent ",
                 veryGood: "Very Good ",
                 good: "Good ",
@@ -333,7 +360,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
 
         const drafts={};
         function remember(){
-            drafts[currentTrack]=Array.from(document.querySelectorAll('#subjects-tbody input:not(:disabled)'),e=>[e.id,e.value]);
+            const values = drafts[currentTrack] ??= {};
+            document.querySelectorAll('#subjects-tbody input:not(:disabled)').forEach(el=>values[el.id]=el.value);
         }
         function switchTrack(trackKey) {
             remember();
@@ -352,6 +380,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
         }
 
         function changeInputMode(mode) {
+            remember();
             currentMode = mode;
             renderSubjectsTable();
         }
@@ -386,7 +415,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
             document.getElementById('ui-app-title').innerText = i18n[currentLang].title;
             document.getElementById('ui-app-subtitle').innerText = i18n[currentLang].subtitle;
             document.getElementById('ui-lang-btn').innerText = currentLang === 'ar' ? 'English' : 'عربي';
-            document.getElementById('ui-print-btn').innerText = i18n[currentLang].printBtn;
             document.getElementById('ui-track-sci').innerHTML = `<i class="fa-solid fa-microscope"></i> ${i18n[currentLang].sci}`;
             document.getElementById('ui-track-lit').innerHTML = `<i class="fa-solid fa-book-open"></i> ${i18n[currentLang].lit}`;
             document.getElementById('ui-track-g9').innerHTML = `<i class="fa-solid fa-school"></i> ${i18n[currentLang].g9}`;
@@ -417,7 +445,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
         function renderSubjectsTable() {
             document.getElementById('brand').innerText=currentLang==='ar'?'درجاتي':'Darajati';
             const basic = currentTrack === 'grade9';
-            document.querySelector('.mode-selector').style.display = 'none';
+            const byCount = currentMode === 'questions';
+            document.getElementById('mode-help').innerText = !byCount ? '' : currentLang === 'ar'
+              ? 'أدخل عدد الإجابات الصحيحة وعدد الأسئلة لكل امتحان. تُحسب الدرجة بافتراض تساوي أوزان الأسئلة.'
+              : 'Enter correct answers and total questions for each exam. All questions are weighted equally.';
             document.querySelectorAll('.track-tab').forEach(t=>t.classList.toggle('active',t.getAttribute('onclick').includes(currentTrack)));
             document.getElementById('rules').innerText = currentLang === 'ar'
               ? (basic ? 'التاسع • 2026–2027 | ١١ مادة • ١٢٠٠ درجة\nأدخل درجات الفترتين والامتحان النهائي. للنجاح في كل مادة يجب الحصول على ٤٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة على الأقل.' : currentTrack === 'scientific' ? 'العلمي • 2026–2027 | ١١ مادة • ١٤٠٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. تُحسب الكهرباء والميكانيكا معًا. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.' : 'الأدبي • 2026–2027 | ١٢ مادة • ١٣٦٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.')
@@ -456,14 +487,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                             const subTr = document.createElement('tr');
                             subTr.className = 'sub-row fade-in';
 
-                            let examInputHtml = '';
-                            if (currentMode === 'marks' || subSub.isSchoolExam || subSub.qCount === 0) {
-                                examInputHtml = `<input type="number" class="mark-input exam-val" id="exam-${subSub.id}" min="0" max="${subSub.examMax}" step="any" placeholder="0" oninput="onSubInputChanged('${sub.id}')">
-                                    <span class="badge-max">${currentLang === 'ar' ? 'من' : 'of'} ${subSub.examMax}</span>`;
-                            } else {
-                                examInputHtml = `<input type="number" class="mark-input exam-q-val" id="exam-q-${subSub.id}" min="0" max="${subSub.qCount}" placeholder="0" oninput="onSubInputChanged('${sub.id}')">
-                                    <span class="badge-max">${currentLang === 'ar' ? 'من' : 'of'} ${subSub.qCount} Q</span>`;
-                            }
+                            const examInputHtml = examField(subSub, "onSubInputChanged('physics_parent')");
 
                             const t1Disabled = subSub.cwMax === 0 ? 'disabled' : '';
                             const t2Disabled = subSub.cwMax === 0 ? 'disabled' : '';
@@ -488,14 +512,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                     }
                 } else {
                     const tr = document.createElement('tr');
-                    let examInputHtml = '';
-                    if (currentMode === 'marks' || sub.qCount === 0) {
-                        examInputHtml = `<input type="number" class="mark-input exam-val" id="exam-${sub.id}" min="0" max="${sub.examMax}" step="any" placeholder="0" oninput="calculateResults()">
-                            <span class="badge-max">${currentLang === 'ar' ? 'من' : 'of'} ${sub.examMax}</span>`;
-                    } else {
-                        examInputHtml = `<input type="number" class="mark-input exam-q-val" id="exam-q-${sub.id}" min="0" max="${sub.qCount}" placeholder="0" oninput="calculateResults()">
-                            <span class="badge-max">${currentLang === 'ar' ? 'من' : 'of'} ${sub.qCount} Q</span>`;
-                    }
+                    const examInputHtml = examField(sub, 'calculateResults()');
 
                     tr.innerHTML = `
                         <td style="font-weight: 600;">${subName}<span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span></td>
@@ -519,13 +536,21 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
             const heads=Array.from(document.querySelectorAll('thead th'));
             document.querySelectorAll('#subjects-tbody input:not(:disabled)').forEach(el=>{
                 const cell=el.closest('td'), row=cell.parentElement;
-                const label=heads[cell.cellIndex].innerText;
+                const label=heads[cell.cellIndex].textContent;
+                if(el.closest('.counts')){
+                    cell.classList.add('by-count');
+                    el.setAttribute('aria-label',row.cells[0].textContent.trim()+' '+el.parentElement.textContent.trim());
+                    return;
+                }
                 cell.dataset.label=label;
                 el.setAttribute('aria-label',row.cells[0].innerText+' '+label+' / '+el.max);
                 el.inputMode='decimal';
                 if(cell.cellIndex!==4)cell.insertAdjacentHTML('beforeend','<small class="limit">'+(currentLang==='ar'?'من ':'of ')+el.max+'</small>');
             });
-            for(const [id,v] of drafts[currentTrack]||[])document.getElementById(id).value=v;
+            for (const [id,v] of Object.entries(drafts[currentTrack] || {})) {
+                const el = document.getElementById(id);
+                if (el && !el.disabled) el.value=v;
+            }
             if(currentTrack==='scientific') onSubInputChanged('physics_parent');
             else calculateResults();
         }
@@ -547,16 +572,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 let subCw = t1Val + t2Val;
                 if (cwInput) cwInput.value = subCw.toFixed(2);
 
-                let examVal = 0;
-                if (currentMode === 'marks' || subSub.isSchoolExam || subSub.qCount === 0) {
-                    const examInput = document.getElementById(`exam-${subSub.id}`);
-                    examVal = examInput ? parseFloat(examInput.value) || 0 : 0;
-                } else {
-                    const examQInput = document.getElementById(`exam-q-${subSub.id}`);
-                    const qCount = subSub.qCount || 1;
-                    const qCorrect = qQInputVal(examQInput);
-                    examVal = (qCorrect / qCount) * subSub.examMax;
-                }
+                const examVal = examScore(subSub);
 
                 let subTotal = subCw + examVal;
                 const totalSpan = document.getElementById(`total-${subSub.id}`);
@@ -579,7 +595,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
             if (pt1) pt1.value = parentT1.toFixed(2);
             if (pt2) pt2.value = parentT2.toFixed(2);
             if (pcw) pcw.value = parentCw.toFixed(2);
-            if (pexam) pexam.value = parentExam.toFixed(2);
+            if (pexam) {
+                pexam.value = parentExam.toFixed(2);
+                pexam.rawExam = parentExam;
+            }
+            if (ptot) ptot.rawTotal = parentTotal;
             if (ptot) ptot.innerText = parentTotal.toFixed(2);
 
             if (pstat) {
@@ -591,9 +611,39 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
             calculateResults();
         }
 
-        function qQInputVal(inputElem) {
-            if (!inputElem) return 0;
-            return parseFloat(inputElem.value) || 0;
+        function examField(subject, action) {
+            const {id, examMax} = subject;
+            const ar = currentLang === 'ar';
+            if (currentMode === 'marks') {
+                return `<input type="number" class="mark-input exam-val" id="exam-${id}" min="0" max="${examMax}" step="any" placeholder="0" oninput="${action}">
+                    <span class="badge-max">${ar?'من':'of'} ${examMax}</span>`;
+            }
+            return `<div class="counts">
+                <label>${ar?'الصحيحة':'Correct'}<input type="number" inputmode="numeric" class="mark-input" id="correct-${id}" min="0" step="1" placeholder="0" oninput="${action}"></label>
+                <label>${ar?'كل الأسئلة':'Questions'}<input type="number" inputmode="numeric" class="mark-input" id="count-${id}" min="1" step="1" placeholder="—" oninput="${action}"></label>
+                <output id="score-${id}" aria-live="polite"></output>
+            </div>`;
+        }
+
+        function examScore({id, examMax}) {
+            if (currentMode === 'marks') return Number(document.getElementById('exam-'+id).value);
+            const correct = document.getElementById('correct-'+id);
+            const count = document.getElementById('count-'+id);
+            const out = document.getElementById('score-'+id);
+            const n = Number(count.value), c = Number(correct.value);
+            const ar = currentLang === 'ar';
+            let error = '';
+            if (count.validity.badInput || correct.validity.badInput ||
+                !Number.isSafeInteger(n) || !Number.isSafeInteger(c) || c<0 || (count.value && n<1))
+                error = ar ? 'تحقق من الأعداد' : 'Check counts';
+            else if (count.value && c>n)
+                error = ar ? 'الصحيحة تتجاوز العدد' : 'Too many correct';
+            const ready = !error && count.value && correct.value;
+            const score = ready ? examMax*c/n : 0;
+            out.classList.toggle('error', Boolean(error));
+            out.textContent = error || (ready ? Number(score.toFixed(2)) : '—') + ' / ' + examMax;
+            out.dataset.ready = ready ? 'yes' : 'no';
+            return score;
         }
 
         function clampMarks() {
@@ -617,8 +667,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                 let examPassed = true;
                 if (sub.hasSub) {
                     const totalSpan = document.getElementById(`total-${sub.id}`);
-                    subTotal = totalSpan ? parseFloat(totalSpan.innerText) || 0 : 0;
-                    if (currentTrack === 'scientific') examPassed = Number(document.getElementById('exam-'+sub.id).value) >= sub.examMax / 2;
+                    subTotal = totalSpan?.rawTotal ?? 0;
+                    if (currentTrack === 'scientific') examPassed = document.getElementById('exam-'+sub.id).rawExam >= sub.examMax / 2;
                 } else {
                     const t1Input = document.getElementById(`t1-${sub.id}`);
                     const t2Input = document.getElementById(`t2-${sub.id}`);
@@ -629,15 +679,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
                     let subCw = t1Val + t2Val;
                     if (cwInput) cwInput.value = subCw.toFixed(2);
 
-                    let examVal = 0;
-                    if (currentMode === 'marks' || sub.qCount === 0) {
-                        const examInput = document.getElementById(`exam-${sub.id}`);
-                        examVal = examInput ? parseFloat(examInput.value) || 0 : 0;
-                    } else {
-                        const examQInput = document.getElementById(`exam-q-${sub.id}`);
-                        const qCorrect = qQInputVal(examQInput);
-                        examVal = (qCorrect / sub.qCount) * sub.examMax;
-                    }
+                    const examVal = examScore(sub);
 
                     if (currentTrack === 'grade9') examPassed = examVal * 5 >= sub.examMax * 2;
                     else examPassed = examVal >= sub.examMax / 2;
@@ -711,15 +753,18 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
 
             let complete=0;
             for(const sub of track.subjects){
-                const fields=(sub.subSubjects||[sub]).flatMap(s=>['t1-','t2-','exam-'].map(k=>document.getElementById(k+s.id)));
-                if(fields.every(el=>el.value!=='')){complete++;continue}
+                const exams = sub.subSubjects || [sub];
+                const keys = currentMode === 'marks' ? ['t1-','t2-','exam-'] : ['t1-','t2-','correct-','count-'];
+                const fields=exams.flatMap(s=>keys.map(k=>document.getElementById(k+s.id)));
+                const validExams = currentMode === 'marks' || exams.every(s=>document.getElementById('score-'+s.id).dataset.ready === 'yes');
+                if(validExams && fields.every(el=>el.value!=='')){complete++;continue}
                 const status=document.getElementById('status-'+sub.id);
                 status.className='badge-status';
                 status.innerText=fields.some(el=>el.value!=='')?(currentLang==='ar'?'ناقص':'Partial'):'—';
             }
             if(complete<totalSubjectsCount){
                 badge.className='grade-badge';
-                badge.innerText=(currentLang==='ar'?'مواد مكتملة: ':'Completed: ')+complete+' / '+totalSubjectsCount;
+                badge.innerText=(currentLang==='ar'?'مواد مكتملة: ':'Completed: ')+'\u2066'+complete+' / '+totalSubjectsCount+'\u2069';
             }
             calculateTargetRemaining(grandTotal, maxScore);
         }
@@ -736,10 +781,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
 
             if (remainingNeeded <= 0) {
                 targetMsg.innerText = currentLang === 'ar' ? ' تهانينا! لقد حققت النسبة المستهدفة أو تجاوزتها.' : ' Congratulations! You have reached or exceeded your target.';
-                targetMsg.style.color = '#166534';
+                targetMsg.style.color = '#86f5ce';
             } else {
                 targetMsg.innerText = currentLang === 'ar' ? `متبقي لك ${remainingNeeded.toFixed(2)} درجة إضافية لتحقيق هدفك (${targetPct}%).` : `You need ${remainingNeeded.toFixed(2)} more marks to reach your target (${targetPct}%).`;
-                targetMsg.style.color = '#0f172a';
+                targetMsg.style.color = '#eee';
             }
         }
 
@@ -778,4 +823,3 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:center
     </script>
 </body>
 </html>
-
