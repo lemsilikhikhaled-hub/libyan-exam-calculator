@@ -460,8 +460,8 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
               : 'For English, enter correct answers out of 56 using the 2026 first-round paper. Enter final marks directly for the other subjects.';
             document.querySelectorAll('.track-tab').forEach(t=>t.classList.toggle('active',t.getAttribute('onclick').includes(currentTrack)));
             document.getElementById('rules').innerText = currentLang === 'ar'
-              ? (basic ? 'التاسع • 2026–2027 | ١١ مادة • ١٢٠٠ درجة\n٣٦٠ درجة لأعمال السنة و٨٤٠ للامتحانات النهائية. للنجاح يجب بلوغ الحد الأدنى في الامتحان وفي مجموع المادة معًا.' : currentTrack === 'scientific' ? 'العلمي • 2026–2027 | ١١ مادة • ١٤٠٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. تُحسب الكهرباء والميكانيكا معًا. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.' : 'الأدبي • 2026–2027 | ١٢ مادة • ١٣٦٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.')
-              : (basic ? 'Grade 9 • 2026–2027 | 11 subjects • 1,200 marks\n360 coursework marks and 840 final exam marks. Meet both minimums shown for each subject.' : currentTrack === 'scientific' ? 'Scientific • 2026–2027 | 11 subjects • 1,400 marks\nEach subject requires 50% on the final and 50% overall. Physics combines electricity and mechanics. Exam eligibility requires 75% attendance.' : 'Literary • 2026–2027 | 12 subjects • 1,360 marks\nEach subject requires 50% on the final and 50% overall. Exam eligibility requires 75% attendance.');
+              ? (basic ? 'التاسع • 2026–2027 | ١١ مادة • ١٢٠٠ درجة\n٣٦٠ درجة لأعمال السنة و٨٤٠ للامتحانات النهائية. للنجاح يجب بلوغ الحد الأدنى في الامتحان وفي مجموع المادة معًا.' : currentTrack === 'scientific' ? 'العلمي • 2026–2027 | ١١ مادة • ١٤٠٠ درجة\nللنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. تُحسب الكهرباء والميكانيكا معًا. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.' : 'الأدبي • 2026–2027 | ١٢ مادة • ١٣٦٠ درجة\n٤٠٨ درجات لأعمال السنة و٩٥٢ درجة للامتحانات النهائية. للنجاح في كل مادة يلزم ٥٠٪ من درجة الامتحان النهائي و٥٠٪ من مجموع المادة. يشترط لدخول الامتحان حضور ٧٥٪ من أيام الدراسة على الأقل.')
+              : (basic ? 'Grade 9 • 2026–2027 | 11 subjects • 1,200 marks\n360 coursework marks and 840 final exam marks. Meet both minimums shown for each subject.' : currentTrack === 'scientific' ? 'Scientific • 2026–2027 | 11 subjects • 1,400 marks\nEach subject requires 50% on the final and 50% overall. Physics combines electricity and mechanics. Exam eligibility requires 75% attendance.' : 'Literary • 2026–2027 | 12 subjects • 1,360 marks\n408 coursework marks and 952 final exam marks. Each subject requires 50% on the final and 50% overall. Exam eligibility requires 75% attendance.');
             const tbody = document.getElementById('subjects-tbody');
             tbody.innerHTML = '';
             const track = tracksData[currentTrack];
@@ -522,9 +522,10 @@ tr:has(.by-count) td:is(.by-count,:nth-child(6)){grid-column:1/-1}
                 } else {
                     const tr = document.createElement('tr');
                     const examInputHtml = examField(sub, 'calculateResults()');
-                    const minimums = !basic ? '' : '<small class="limit">'+(currentLang==='ar'
-                        ? 'للنجاح · النهائي '+sub.examMin+' · المجموع '+sub.passMin
-                        : 'Pass · Exam '+sub.examMin+' · Total '+sub.passMin)+'</small>';
+                    const examMinimum = basic ? sub.examMin : sub.examMax/2;
+                    const minimums = currentTrack==='scientific' ? '' : '<small class="limit">'+(currentLang==='ar'
+                        ? 'للنجاح · النهائي '+examMinimum+' · المجموع '+sub.passMin
+                        : 'Pass · Exam '+examMinimum+' · Total '+sub.passMin)+'</small>';
 
                     tr.innerHTML = `
                         <td style="font-weight: 600;">${subName}<span class="badge-max">${currentLang === 'ar' ? 'الكلي:' : 'Max:'} ${sub.maxTotal}</span>${minimums}</td>
